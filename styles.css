@@ -116,3 +116,7 @@ dialog{border:0;padding:0;color:var(--n);background:#fff;overscroll-behavior:con
 @media(max-width:1000px){.riel li{width:46vw}.p-coctel .riel{--alto:min(52vw,480px)}}
 @media(max-width:700px){.pasa header h2{font-size:36px}.riel li{width:74vw;scroll-snap-align:center}.p-coctel .riel{--alto:86vw}.fle{left:10px;width:50px;height:50px}ul+.fle{right:10px}.aviso{white-space:normal;width:max-content;text-align:center}}
 @media(max-width:560px){.vin li{grid-template-columns:1fr}}
+/* eventos */
+.agenda li{display:grid;grid-template-columns:150px 1fr auto;gap:8px 40px;align-items:center;padding:28px 0;border-bottom:1px solid #1212131f}.agenda ul{margin-top:28px}.agenda time{font-weight:600}.agenda time b{display:block;font:500 clamp(34px,3.4vw,52px)/1 News,serif}.agenda h3{font-size:clamp(25px,2.4vw,36px)}.agenda p{color:var(--gris);margin-top:6px}.agenda li>span{font-weight:600}
+.pasados{background:var(--n);padding:clamp(70px,9vw,130px) var(--m)}.pasados ul{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:8px;margin-top:34px}.pasados li{background:#232324;color:#b9b6b1;font-size:14px;display:grid;place-items:center;text-align:center;padding:16px}.pasados li:first-child{grid-row:1/3}.pasados li:last-child{grid-column:2/4}
+@media(max-width:700px){.agenda li{grid-template-columns:1fr;gap:12px}.pasados ul{grid-template-columns:1fr 1fr;grid-template-rows:300px 170px 170px}.pasados li:first-child,.pasados li:last-child{grid-column:1/3;grid-row:auto}}

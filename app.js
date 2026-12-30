@@ -41,18 +41,16 @@ const lata=(j,i,x='')=>`<button class="lata" data-lata="${i}" tabindex="-1" aria
 function obras(){const l=ARTE.filter(a=>!filtro||(filtro=='s'?a.s:a.t==filtro));if(orden=='a')l.sort((a,b)=>a.p-b.p);if(orden=='b')l.sort((a,b)=>b.p-a.p);return l.map(pieza).join('')}
 
 // bebidas que se sirven con el scroll. Cada una es una carpeta de cuadros sacados de un video
-const BEB=[{k:'cafe',n:'Crème Caramel',m:'m1-1',c:95,al:['Hielo, leche y espresso cayendo en un vaso con caramelo','Ice, milk and espresso falling into a glass with caramel'],d:['Espresso, caramelo y leche. Inspirado en el flan.','Espresso, caramel and milk. Inspired by flan.'],
-p:[[0,['Hielo','Ice'],['Cubos grandes sobre el caramelo.','Big cubes over the caramel.']],[.29,['Leche','Milk'],['La que prefieras.','Whichever you like.']],[.68,['Espresso','Espresso'],['Al final, y baja solo.','Last, and it sinks on its own.']]]},
-{k:'matcha',n:'Cloud Nº1',m:'m2-4',c:68,al:['Leche de avena y matcha cayendo en un vaso con hielo y vainilla','Oat milk and matcha falling into a glass with ice and vanilla'],d:['Matcha, vainilla y leche de avena. Llega con espuma fría y canela.','Matcha, vanilla and oat milk. Served with cold foam and cinnamon.'],
-p:[[0,['Leche de avena','Oat milk'],['Sobre hielo y vainilla.','Over ice and vanilla.']],[.52,['Matcha','Matcha'],['Al final, para que veas las capas.','Last, so you see the layers.']]]}];
+const BEB=[{k:'cafe',n:'Crème Caramel',c:95,al:['Hielo, leche y espresso cayendo en un vaso con caramelo','Ice, milk and espresso falling into a glass with caramel'],d:['Espresso, caramelo y leche. Inspirado en el flan.','Espresso, caramel and milk. Inspired by flan.'],
+p:[[0,['Hielo','Ice'],['Cubos grandes sobre el caramelo.','Big cubes over the caramel.']],[.29,['Leche','Milk'],['La que prefieras.','Whichever you like.']],[.68,['Espresso','Espresso'],['Al final, y baja solo.','Last, and it sinks on its own.']]]}];
 const CU={},VA=BEB.map(()=>0),DIB=BEB.map(()=>-1);
 function carga(q){const b=BEB[q],a=CU[b.k]||(CU[b.k]=[]);if(a.length)return a;const lista=i=>{const m=new Image();m.onload=()=>{m.ok=1;if(i==0||i==b.c-1||Math.abs(i-VA[q])<3)pone(q)};a[i]=m;return m},pide=i=>{lista(i).src=`cuadros/${b.k}-${String(i).padStart(2,'0')}.webp`};
 if(quieto){for(let i=0;i<b.c;i++)a[i]={};pide(b.c-1);return a}if(UNA){pide(0);pide(b.c-1);for(let i=1;i<b.c-1;i++)a[i]={};fetch(`cuadros/${b.k}.json`).then(r=>r.json()).then(l=>l.forEach((x,i)=>{lista(i).src='data:image/webp;base64,'+x})).catch(()=>{});return a}
 for(const s of[8,4,2,1])for(let i=0;i<b.c;i+=s)if(!a[i])pide(i);if(!a[b.c-1])pide(b.c-1);return a}
 function pone(q){const c=$(`[data-beb="${q}"] canvas`);if(!c)return;const a=carga(q),v=VA[q];let m;for(let d=0;d<a.length&&!m;d++)m=[a[v-d],a[v+d]].find(x=>x&&x.ok);if(!m||m==DIB[q]&&c.dataset.k)return;if(c.width!=m.naturalWidth){c.width=m.naturalWidth;c.height=m.naturalHeight}c.getContext('2d').drawImage(m,0,0);c.dataset.k=1;DIB[q]=m}
-const sirve=q=>{const b=BEB[q];return`<section class="sirve s-${b.k}" data-beb="${q}"><div><h2>${b.n}</h2><div class="vaso"><canvas role="img" aria-label="${T(b.al)}"></canvas></div><ul class="pasos">${b.p.map(p=>`<li><b>${T(p[1])}</b>${T(p[2])}</li>`).join('')}</ul><div class="lista"><p>${T(b.d)}</p><button class="bt" data-mas="${b.m}">${t('Añadir','Add')} · ${$$$(CAFE[b.m].p)}</button></div></div></section>`};
+const sirve=q=>{const b=BEB[q];return`<section class="sirve s-${b.k}" data-beb="${q}"><div><h2>${b.n}</h2><div class="vaso"><canvas role="img" aria-label="${T(b.al)}"></canvas></div><ul class="pasos">${b.p.map(p=>`<li><b>${T(p[1])}</b>${T(p[2])}</li>`).join('')}</ul><div class="lista"><p>${T(b.d)}</p></div></div></section>`};
 
-// pasarelas: cuatro productos que cruzan la pantalla mientras bajas. [foto, id, nombre, detalle]
+// pasarelas: cuatro productos que se deslizan de lado. [foto, id, nombre, detalle]
 const M=(i,j)=>[`m${i}-${j}`,MENU[i][1][j][0],MENU[i][1][j][2]||['',''] ];
 const PASA=[
 {k:'frio',t:['Bien fríos','Served ice cold'],h:['menu','iced',['Ver cafés y matchas','See coffee and matcha']],l:[['b-vanilla',...M(1,0)],['b-golden',...M(2,2)],['b-creme',...M(1,1)],['b-matcha',...M(2,5)]]},
@@ -60,16 +58,15 @@ const PASA=[
 {k:'vino',t:['Por copa o por botella','By the glass or bottle'],h:['menu','wine',['Ver la carta de vinos','See the wine list']],l:['airen','tempranillo','prosecco','bellissima'].map((f,j)=>['v-'+f,`v0-${j}`,VINOS[0][1][j][0],VINOS[0][1][j][3]])}];
 const pon=(id,et)=>`<button class="pon" data-mas="${id}" aria-label="${t('Añadir','Add')} ${CAFE[id].n}, ${$$$(CAFE[id].p)}">${et?`<small>${et}</small>`:''}<b>${$$$(CAFE[id].p)}</b><i aria-hidden="true">+</i></button>`;
 const copas=x=>(CAFE[x+'c']?pon(x+'c',t('Copa','Glass')):'')+pon(x+'b',t('Botella','Bottle'));
-const pasa=q=>{const g=PASA[q];return`<section class="pasa p-${g.k}"><div><header><h2>${T(g.t)}</h2><a href="${H(g.h[0],g.h[1])}">${T(g.h[2])}</a></header><ul>${g.l.map(x=>`<li><img src="img/${x[0]}.webp" alt="" loading="lazy"><h3>${x[2]}</h3><p>${T(x[3])}</p><span>${g.k=='vino'?copas(x[1]):pon(x[1])}</span></li>`).join('')}</ul></div></section>`};
-function mide(){$$('.pasa').forEach(s=>{const u=$('ul',s);s.viaje=Math.max(0,u.scrollWidth-u.clientWidth);if(!quieto)s.style.height=`calc(100svh + ${Math.round(s.viaje*1.25)}px)`})}
-function anda(){$$('.pasa').forEach(s=>{const r=s.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;const q=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight||1))),x=q*s.viaje;$('ul',s).style.transform=`translate3d(${-x}px,0,0)`;$$('li',s).forEach(l=>{const d=(l.offsetLeft+l.offsetWidth/2-x)/innerWidth-.5;l.firstChild.style.transform=s.matches('.p-vino')?`rotate(${(d*7).toFixed(2)}deg)`:s.matches('.p-frio')?`translateY(${(Math.abs(d)*34).toFixed(1)}px)`:''})})}
-// con teclado, la página baja hasta el producto enfocado
-addEventListener('focusin',e=>{const l=e.target.closest?.('.pasa li');if(!l||quieto||!e.target.matches(':focus-visible'))return;const s=l.closest('.pasa');$('ul',s).parentNode.scrollLeft=0;const x=Math.min(s.viaje,Math.max(0,l.offsetLeft+l.offsetWidth/2-innerWidth/2)),f=s.viaje?x/s.viaje:0;scrollTo({top:scrollY+s.getBoundingClientRect().top+f*(s.offsetHeight-innerHeight),behavior:'instant'})});
+const precio=(x,h)=>`<a class="pon" href="${h}" aria-label="${t('Ver en el menú','See on the menu')}: ${x[2]}, ${CAFE[x[1]]?$$$(CAFE[x[1]].p):`${t('copa','glass')} ${$$$(CAFE[x[1]+'c'].p)}, ${t('botella','bottle')} ${$$$(CAFE[x[1]+'b'].p)}`}">${CAFE[x[1]]?`<b>${$$$(CAFE[x[1]].p)}</b>`:`<small>${t('Copa','Glass')}</small><b>${$$$(CAFE[x[1]+'c'].p)}</b><small>${t('Botella','Bottle')}</small><b>${$$$(CAFE[x[1]+'b'].p)}</b>`}</a>`;
+const pasa=q=>{const g=PASA[q],h=x=>H('menu',x[0]=='b-golden'||x[0]=='b-matcha'?'matcha':g.h[1]);return`<section class="pasa p-${g.k}"><header><h2>${T(g.t)}</h2><a href="${H(g.h[0],g.h[1])}">${T(g.h[2])}</a></header><div class="riel"><button class="fle" data-riel="-1" aria-label="${t('Anterior','Previous')}" disabled>${FL(-1)}</button><ul>${g.l.map(x=>`<li><img src="img/${x[0]}.webp" alt="" loading="lazy"><h3>${x[2]}</h3><p>${T(x[3])}</p><span>${precio(x,h(x))}</span></li>`).join('')}</ul><button class="fle" data-riel="1" aria-label="${t('Siguiente','Next')}">${FL(1)}</button></div></section>`};
+function flechas(u){const[a,b]=$$('.fle',u.parentNode);a.disabled=u.scrollLeft<8;b.disabled=u.scrollLeft>u.scrollWidth-u.clientWidth-8}
+function mide(){$$('.riel ul').forEach(u=>{if(!u.oye){u.oye=1;u.addEventListener('scroll',()=>flechas(u),{passive:true})}flechas(u)})}
 const datosV=()=>`<dl><div><dt>${t('Dirección','Address')}</dt><dd>Guaynabo, Puerto Rico<br>[${t('CALLE PENDIENTE','STREET PENDING')}]</dd></div><div><dt>${t('Horario','Hours')}</dt><dd>[${t('PENDIENTE','PENDING')}]</dd></div><div><dt>${t('Teléfono','Phone')}</dt><dd>[${t('PENDIENTE','PENDING')}]</dd></div><div><dt>Instagram</dt><dd>@curated_coffeeshop</dd></div></dl>`;
 
 const VISTAS={
 inicio:()=>`<section class="hero">${foto('local','El local: techo negro con líneas de luz, pared de arte, mesas y barra','The space: black ceiling with lines of light, art wall, tables and bar').replace('loading="lazy"','')}<h1>Curated.</h1><div><p>${t('Café y arte bajo el mismo techo.','Coffee and art under one roof.')}</p><span><a class="bt" href="${H('menu')}">${t('Ver el menú','See the menu')}</a><a class="bt o" href="${H('galeria')}">${t('Entrar a la galería','Enter the gallery')}</a></span></div></section>
-${sirve(0)}${sirve(1)}${pasa(0)}
+${sirve(0)}${pasa(0)}
 <section class="menu"><div class="tit"><h2>${t('Para empezar','To start')}</h2><a class="bt n" href="${H('menu')}">${t('Ver todo el menú','See the full menu')}</a></div><ul class="platos">${[[1,0],[2,1],[2,3],[2,4],[5,0],[6,0]].map(x=>plato(...x)).join('')}</ul></section>
 <section class="jugos"><div><h2>${t('Detox, pero rico','Detox that tastes good')}</h2><p>${t('Jugos y tés en tandas pequeñas, enlatados frescos.','Juices and teas in limited batches, freshly canned.')}</p></div><div class="fila" tabindex="0" role="group" aria-label="${t('Sabores','Flavors')}">${JUGOS.map((j,i)=>lata(j,i)).join('')}</div><div class="sabor"><button data-paso="-1" aria-label="${t('Anterior','Previous')}">${FL(-1)}</button><h3 aria-live="polite" id="sab"></h3><button data-paso="1" aria-label="${t('Siguiente','Next')}">${FL(1)}</button></div><p class="jp"><a class="bt" href="${H('menu','detox')}">${t('Ver en el menú','See on the menu')}</a></p></section>
 ${pasa(1)}${pasa(2)}
@@ -103,7 +100,7 @@ function miraJugo(){const f=$('.fila'),c=f.scrollLeft+f.clientWidth/2;let m=0,d=
 function irJugo(i,ya){const f=$('.fila'),l=$$('.fila .lata')[i];if(l)f.scrollTo({left:l.offsetLeft-f.offsetLeft+l.offsetWidth/2-f.clientWidth/2,behavior:ya||quieto?'instant':'smooth'})}
 // el café se sirve con el scroll: cada posición muestra un cuadro del video
 function baja(){$('.nav').classList.toggle('f',scrollY>innerHeight*.7||!$('.hero'));const c=$('.carta');if(c){let k=0;$$('[data-cat]').forEach((s,i)=>{if(s.getBoundingClientRect().top<190)k=i});const b=$$('.tabs button');if(!b[k].hasAttribute('aria-current')){b.forEach((x,i)=>x.toggleAttribute('aria-current',i==k));const w=b[k].parentNode;w.scrollTo({left:b[k].offsetLeft-w.clientWidth/2+b[k].offsetWidth/2,behavior:quieto?'instant':'smooth'})}}
-if(quieto)return;anda();$$('.sirve').forEach((s,n)=>{const r=s.getBoundingClientRect();if(r.top<innerHeight*3&&r.bottom>0)pone(n);if(r.top>innerHeight||r.bottom<0)return;
+if(quieto)return;$$('.sirve').forEach((s,n)=>{const r=s.getBoundingClientRect();if(r.top<innerHeight*3&&r.bottom>0)pone(n);if(r.top>innerHeight||r.bottom<0)return;
 const b=BEB[n],q=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),v=Math.min(1,q/.92);VA[n]=Math.round(v*(b.c-1));pone(n);
 let p=0;b.p.forEach((x,i)=>{if(v>=x[0])p=i});const fin=v>.96;$$('.pasos li',s).forEach((l,i)=>{l.classList.toggle('v',i<=p);l.classList.toggle('y',i==p)});$('.pasos',s).classList.toggle('no',fin);$('.lista',s).classList.toggle('v',fin)})}
 let rq;addEventListener('scroll',()=>{rq||=requestAnimationFrame(()=>{rq=0;baja()})},{passive:true});addEventListener('resize',()=>{mide();baja();if($('.fila'))irJugo(jugo,1)});
@@ -130,6 +127,7 @@ if(K('mas'))mas(D.mas);else if(K('tab')){const s=$$('[data-cat]')[D.tab];s.scrol
 else if(K('lata'))irJugo(+D.lata);else if(K('paso'))irJugo((jugo+ +D.paso+JUGOS.length)%JUGOS.length);else if(K('abre')){fase='bolsa';bolsa();abre($('#bolsa'))}
 else if(K('cierra'))b.closest('dialog').close();else if(K('ir')){$('#bolsa').close();if(ruta()[0]!=D.ir)location.href=H(D.ir)}
 else if(K('menos')||K('otro')){const id=D.menos||D.otro;B[id]+=K('otro')?1:-1;if(B[id]<1)delete B[id];guarda();bolsa();($(`[data-${K('otro')?'otro':'menos'}="${id}"]`)||$('#bolsa .x')).focus()}
+else if(K('riel')){const u=$('ul',b.parentNode);u.scrollBy({left:D.riel*u.firstChild.offsetWidth,behavior:quieto?'instant':'smooth'})}
 else if(K('compra')){if(!B[D.compra]){B[D.compra]=1;guarda()}fase='bolsa';bolsa();abre($('#bolsa'))}
 else if(K('foto')){const f=$('.fotos');f.scrollTo({left:f.clientWidth*D.foto,behavior:quieto?'instant':'smooth'})}
 else if(K('paga')){if(!datos.n.trim()){$('#cE').textContent=t('Escribe tu nombre.','Enter your name.');return $('#cN').focus()}pago=D.paga;fase='pagar';bolsa();$('[data-confirma]').focus()}

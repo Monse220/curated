@@ -29,3 +29,34 @@ const ARTE=[
 {"id": "blush", "n": "Blush Icon", "p": 3200.0, "t": "c", "q": ["Lienzo circular rosa", "Round pink canvas"], "s": 0, "d": ["Un ícono animado en rosa, con textura suave.", "An animated icon in pink, with a soft texture."], "f": 1},
 {"id": "sakura", "n": "Sakura Bloom Edition", "p": 430.0, "t": "f", "q": ["Flores de cerezo", "Cherry blossoms"], "s": 0, "d": ["Flores de cerezo en azul, rosa y toques dorados.", "Cherry blossoms in blue, pink and touches of gold."], "f": 3}
 ];
+// Shopify: id de cada variante en la tienda de Curated. Precio y disponibilidad se refrescan al abrir (refresca, en app.js)
+const TIENDA='https://curatedcopr.com',VAR={
+"muted":[["Default Title", "52153490669850"]],
+"alone":[["Default Title", "52155407827226"]],
+"noir":[["Default Title", "52106900111642"]],
+"wood":[["Default Title", "52106687086874"]],
+"shadow":[["Default Title", "52106868130074"]],
+"pilota":[["Default Title", "52106822779162"]],
+"karimoku":[["Default Title", "52106900734234"]],
+"geo":[["Default Title", "52106888347930"]],
+"soft":[["Default Title", "52106853777690"]],
+"flower":[["Default Title", "52106791715098"]],
+"tezuka":[["Default Title", "52357563154714"]],
+"duality":[["Default Title", "52106878976282"]],
+"diamond":[["Default Title", "52106759700762"]],
+"chrome":[["Default Title", "52106755670298"]],
+"minions":[["Default Title", "52106740859162"]],
+"batman":[["Default Title", "52106800955674"]],
+"spider":[["Default Title", "52156499263770"]],
+"panther":[["Default Title", "52106813899034"]],
+"bape":[["Red", "52156455190810"], ["Black", "52156455223578"]],
+"bloom":[["Default Title", "52155417297178"]],
+"only":[["Default Title", "52155435942170"]],
+"battery":[["Default Title", "52153306480922"]],
+"doors":[["Default Title", "52139809374490"]],
+"hearts":[["Default Title", "52140115263770"]],
+"soul":[["Default Title", "52140147343642"]],
+"bakeneko":[["Default Title", "52131563536666"]],
+"blush":[["Default Title", "52106864132378"]],
+"sakura":[["Default Title", "52156429828378"]]
+};
